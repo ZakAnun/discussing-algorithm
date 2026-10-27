@@ -15,7 +15,7 @@
 
 **29 题路径**：`app/src/main/java/com/zak/da/template/leetcode/editor/cn/`
 
-**间隔复习**：Pages 顶部 [闭卷复习卡](https://zakanun.github.io/discussing-algorithm/#interview-topic-review) — 每 Topic 1 道代表题 + 1 道轮转题 + 坑点 + 验收标准（数据在 `scripts/interview_sections.py` 的 `TOPIC_REVIEW`）。
+**间隔复习**：Pages [闭卷复习卡](https://zakanun.github.io/discussing-algorithm/#interview-topic-review) · [题解速览](https://zakanun.github.io/discussing-algorithm/#interview-topic-solutions)（29 题一句话解法 + Java 链接）。维护数据：`TOPIC_REVIEW`、`SOLUTION_HINTS`（`scripts/interview_sections.py`）。
 
 ## 目录
 

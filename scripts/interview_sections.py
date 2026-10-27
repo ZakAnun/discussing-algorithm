@@ -275,6 +275,40 @@ SECTIONS: list[dict] = [
 ]
 
 
+# 29 题一句话解法（Pages「题解速览」与复习卡对照）
+SOLUTION_HINTS: dict[str, str] = {
+    "TwoSum": "HashMap 一遍扫：查 target − nums[i] 是否已出现",
+    "LongestConsecutiveSequence": "元素入 Set；只从没有 x−1 的位置起向后数连续长度",
+    "ThreeSum": "排序；固定 i，l/r 双指针找 0；命中后跳过重复下标",
+    "MergeIntervals": "按 start 排序；能接在最后一段就扩 end，否则新开一段",
+    "ReverseLinkedList": "迭代：prev/cur/next，先存后继再改 cur.next",
+    "LinkedListCycleIi": "快慢判环；相遇后 head 与相遇点同步走再遇即入口",
+    "RemoveNthNodeFromEndOfList": "dummy；快指针先走 n+1，慢指针再一起走",
+    "PalindromeLinkedList": "快慢找中点；反转后半段；头尾同步比 val",
+    "CopyListWithRandomPointer": "HashMap 旧节点→新节点；第二遍接 next/random",
+    "BinaryTreeLevelOrderTraversal": "BFS 队列；每层 poll size 次成一层",
+    "MaximumDepthOfBinaryTree": "空返回 0；递归 max(左深, 右深) + 1",
+    "ValidateBinarySearchTree": "递归带 (low, high)；val 须在开区间内",
+    "LowestCommonAncestorOfABinaryTree": "后序：左右都非空返回当前；否则返回非空子树",
+    "ConstructBinaryTreeFromPreorderAndInorderTraversal": "前序[0] 为根；中序找根得 leftSize；递归左右子树",
+    "MinStack": "数据栈与 min 栈同步 push/pop；min 栈 push min(x, 栈顶)",
+    "DailyTemperatures": "单调栈存下标；当前更高时弹栈算 i − 下标",
+    "SearchInsertPosition": "标准二分 while(l≤r)；结束 return left",
+    "SearchInRotatedSortedArray": "二分；先判左半或右半有序，再看 target 在哪半",
+    "LongestSubstringWithoutRepeatingCharacters": "滑动窗口；Map 记字符最后下标；重复且 ≥left 则收 left",
+    "MinimumSizeSubarraySum": "正整数数组；扩右累加；sum≥target 则左缩取最短",
+    "ContainerWithMostWater": "双指针 l/r；面积 min(h[l],h[r])×宽；移较短边",
+    "ClimbingStairs": "dp[i]=dp[i−1]+dp[i−2]；滚动 twoStepBack/oneStepBack",
+    "MaximumSubarray": "Kadane：maxEndingHere=max(x, maxEndingHere+x)；answer 取 max",
+    "HouseRobber": "dp[i]=max(不偷 i, 偷 i)；max(dp[i−1], dp[i−2]+nums[i])",
+    "LongestIncreasingSubsequence": "lisEndingAt[i]=max(dp[j]+1)；答案 max(表)；可选 tails 二分",
+    "LruCache": "HashMap 定位节点；双向链表 MRU 头/LRU 尾；get/put 均 moveToHead",
+    "NumberOfIslands": "扫网格；遇 '1' 则 islands++ 并 DFS 沉连通块",
+    "Permutations": "回溯：used+path；选满 n 收集；递归返回撤销",
+    "Subsets": "回溯：每层入口先收集 path；for 从 start 选后续",
+}
+
+
 def item_by_class(class_name: str) -> SectionItem | None:
     for section in SECTIONS:
         for item in section["items"]:

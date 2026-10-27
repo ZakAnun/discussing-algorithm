@@ -15,7 +15,7 @@ title: discussing-algorithm
 
 <a id="interview-outline-2026-09"></a>
 
-复习入口：**[闭卷复习卡](#interview-topic-review)**（代表题 / 坑 / 验收）→ **[Topic 核心要点](#interview-topic-cores)** → 题目速查表 → Issue 详笔记。
+复习入口：**[闭卷复习卡](#interview-topic-review)** → **[题解速览](#interview-topic-solutions)** → **[核心要点](#interview-topic-cores)** → 题目速查表 → Issue 详笔记。
 
 总目录 Issue：[#5](https://github.com/ZakAnun/discussing-algorithm/issues/5) · [本页归档](#issue-5-overview)
 
@@ -161,6 +161,124 @@ title: discussing-algorithm
 
 ---
 
+### 各 Topic 题解速览
+
+<a id="interview-topic-solutions"></a>
+
+与仓库 **Java 题解** 对齐：每题 **一句话解法** + 源码链接。 复习顺序建议：闭卷复习卡 → 本表口述要点 → 打开题解对照。
+
+#### 1. 哈希/数组
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [两数之和](https://leetcode-cn.com/problems/two-sum/) · LC #1 | HashMap 一遍扫：查 target − nums[i] 是否已出现 | [`TwoSum.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/TwoSum.java) |
+| [最长连续序列](https://leetcode-cn.com/problems/longest-consecutive-sequence/) · LC #128 | 元素入 Set；只从没有 x−1 的位置起向后数连续长度 | [`LongestConsecutiveSequence.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LongestConsecutiveSequence.java) |
+| [三数之和](https://leetcode-cn.com/problems/3sum/) · LC #15 | 排序；固定 i，l/r 双指针找 0；命中后跳过重复下标 | [`ThreeSum.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ThreeSum.java) |
+| [合并区间](https://leetcode-cn.com/problems/merge-intervals/) · LC #56 | 按 start 排序；能接在最后一段就扩 end，否则新开一段 | [`MergeIntervals.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MergeIntervals.java) |
+
+</div>
+
+#### 2. 链表
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [反转链表](https://leetcode-cn.com/problems/reverse-linked-list/) · LC #206 | 迭代：prev/cur/next，先存后继再改 cur.next | [`ReverseLinkedList.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ReverseLinkedList.java) |
+| [环形链表 II](https://leetcode-cn.com/problems/linked-list-cycle-ii/) · LC #142 | 快慢判环；相遇后 head 与相遇点同步走再遇即入口 | [`LinkedListCycleIi.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LinkedListCycleIi.java) |
+| [删除链表倒数第 N 个节点](https://leetcode-cn.com/problems/remove-nth-node-from-end-of-list/) · LC #19 | dummy；快指针先走 n+1，慢指针再一起走 | [`RemoveNthNodeFromEndOfList.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/RemoveNthNodeFromEndOfList.java) |
+| [回文链表](https://leetcode-cn.com/problems/palindrome-linked-list/) · LC #234 | 快慢找中点；反转后半段；头尾同步比 val | [`PalindromeLinkedList.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/PalindromeLinkedList.java) |
+| [复制带随机指针的链表](https://leetcode-cn.com/problems/copy-list-with-random-pointer/) · LC #138 | HashMap 旧节点→新节点；第二遍接 next/random | [`CopyListWithRandomPointer.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/CopyListWithRandomPointer.java) |
+
+</div>
+
+#### 3. 二叉树
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [层序遍历](https://leetcode-cn.com/problems/binary-tree-level-order-traversal/) · LC #102 | BFS 队列；每层 poll size 次成一层 | [`BinaryTreeLevelOrderTraversal.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/BinaryTreeLevelOrderTraversal.java) |
+| [最大深度](https://leetcode-cn.com/problems/maximum-depth-of-binary-tree/) · LC #104 | 空返回 0；递归 max(左深, 右深) + 1 | [`MaximumDepthOfBinaryTree.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MaximumDepthOfBinaryTree.java) |
+| [验证二叉搜索树](https://leetcode-cn.com/problems/validate-binary-search-tree/) · LC #98 | 递归带 (low, high)；val 须在开区间内 | [`ValidateBinarySearchTree.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ValidateBinarySearchTree.java) |
+| [最近公共祖先](https://leetcode-cn.com/problems/lowest-common-ancestor-of-a-binary-tree/) · LC #236 | 后序：左右都非空返回当前；否则返回非空子树 | [`LowestCommonAncestorOfABinaryTree.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LowestCommonAncestorOfABinaryTree.java) |
+| [从前序与中序构造二叉树](https://leetcode-cn.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) · LC #105 | 前序[0] 为根；中序找根得 leftSize；递归左右子树 | [`ConstructBinaryTreeFromPreorderAndInorderTraversal.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ConstructBinaryTreeFromPreorderAndInorderTraversal.java) |
+
+</div>
+
+#### 4. 栈/队列
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [最小栈](https://leetcode-cn.com/problems/min-stack/) · LC #155 | 数据栈与 min 栈同步 push/pop；min 栈 push min(x, 栈顶) | [`MinStack.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MinStack.java) |
+| [每日温度](https://leetcode-cn.com/problems/daily-temperatures/) · LC #739 | 单调栈存下标；当前更高时弹栈算 i − 下标 | [`DailyTemperatures.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/DailyTemperatures.java) |
+
+</div>
+
+#### 5. 二分查找
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [搜索插入位置](https://leetcode-cn.com/problems/search-insert-position/) · LC #35 | 标准二分 while(l≤r)；结束 return left | [`SearchInsertPosition.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/SearchInsertPosition.java) |
+| [搜索旋转排序数组](https://leetcode-cn.com/problems/search-in-rotated-sorted-array/) · LC #33 | 二分；先判左半或右半有序，再看 target 在哪半 | [`SearchInRotatedSortedArray.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/SearchInRotatedSortedArray.java) |
+
+</div>
+
+#### 6. 双指针/滑动窗口
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [无重复字符的最长子串](https://leetcode-cn.com/problems/longest-substring-without-repeating-characters/) · LC #3 | 滑动窗口；Map 记字符最后下标；重复且 ≥left 则收 left | [`LongestSubstringWithoutRepeatingCharacters.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LongestSubstringWithoutRepeatingCharacters.java) |
+| [长度最小的子数组](https://leetcode-cn.com/problems/minimum-size-subarray-sum/) · LC #209 | 正整数数组；扩右累加；sum≥target 则左缩取最短 | [`MinimumSizeSubarraySum.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MinimumSizeSubarraySum.java) |
+| [盛最多水的容器](https://leetcode-cn.com/problems/container-with-most-water/) · LC #11 | 双指针 l/r；面积 min(h[l],h[r])×宽；移较短边 | [`ContainerWithMostWater.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ContainerWithMostWater.java) |
+
+</div>
+
+#### 7. 动态规划
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [爬楼梯](https://leetcode-cn.com/problems/climbing-stairs/) · LC #70 | dp[i]=dp[i−1]+dp[i−2]；滚动 twoStepBack/oneStepBack | [`ClimbingStairs.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ClimbingStairs.java) |
+| [最大子数组和](https://leetcode-cn.com/problems/maximum-subarray/) · LC #53 | Kadane：maxEndingHere=max(x, maxEndingHere+x)；answer 取 max | [`MaximumSubarray.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MaximumSubarray.java) |
+| [打家劫舍](https://leetcode-cn.com/problems/house-robber/) · LC #198 | dp[i]=max(不偷 i, 偷 i)；max(dp[i−1], dp[i−2]+nums[i]) | [`HouseRobber.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/HouseRobber.java) |
+| [最长递增子序列](https://leetcode-cn.com/problems/longest-increasing-subsequence/) · LC #300 | lisEndingAt[i]=max(dp[j]+1)；答案 max(表)；可选 tails 二分 | [`LongestIncreasingSubsequence.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LongestIncreasingSubsequence.java) |
+
+</div>
+
+#### 8. 设计题
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [LRU 缓存](https://leetcode-cn.com/problems/lru-cache/) · LC #146 | HashMap 定位节点；双向链表 MRU 头/LRU 尾；get/put 均 moveToHead | [`LruCache.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LruCache.java) |
+
+</div>
+
+#### 9. BFS/DFS/回溯
+
+<div class="table-scroll" markdown="1">
+
+| 题 | 解法要点 | 题解 |
+| --- | --- | --- |
+| [岛屿数量](https://leetcode-cn.com/problems/number-of-islands/) · LC #200 | 扫网格；遇 '1' 则 islands++ 并 DFS 沉连通块 | [`NumberOfIslands.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/NumberOfIslands.java) |
+| [全排列](https://leetcode-cn.com/problems/permutations/) · LC #46 | 回溯：used+path；选满 n 收集；递归返回撤销 | [`Permutations.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/Permutations.java) |
+| [子集](https://leetcode-cn.com/problems/subsets/) · LC #78 | 回溯：每层入口先收集 path；for 从 start 选后续 | [`Subsets.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/Subsets.java) |
+
+</div>
+
+---
+
 ### Topic 核心要点
 
 <a id="interview-topic-cores"></a>
@@ -229,6 +347,7 @@ title: discussing-algorithm
 
 - [2026-09 面试刷题提纲速查](#interview-outline-2026-09)
   - [闭卷复习卡](#interview-topic-review)
+  - [题解速览](#interview-topic-solutions)
   - [Topic 核心要点](#interview-topic-cores)
   - [题目速查表](#interview-outline-2026-09)
   - [Topic 01 哈希/数组 (#6)](#issue-6-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/6)

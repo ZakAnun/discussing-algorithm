@@ -18,6 +18,7 @@ from interview_sections import (
     SECTIONS,
     TOPIC_CORES,
     TOPIC_REVIEW,
+    SOLUTION_HINTS,
     item_by_class,
     topic_issue_number,
 )
@@ -285,6 +286,37 @@ def build_topic_review_block() -> list[str]:
     return lines
 
 
+def build_topic_solution_overview() -> list[str]:
+    """29 题按 Topic 分组的一句话解法 + 代码链接。"""
+    anchor = "interview-topic-solutions"
+    lines = [
+        "### 各 Topic 题解速览",
+        "",
+        f'<a id="{anchor}"></a>',
+        "",
+        "与仓库 **Java 题解** 对齐：每题 **一句话解法** + 源码链接。"
+        " 复习顺序建议：闭卷复习卡 → 本表口述要点 → 打开题解对照。",
+        "",
+    ]
+    for topic_idx, section in enumerate(SECTIONS, start=1):
+        lines.append(f"#### {topic_idx}. {section['topic']}")
+        lines.append("")
+        lines.append('<div class="table-scroll" markdown="1">')
+        lines.append("")
+        lines.append("| 题 | 解法要点 | 题解 |")
+        lines.append("| --- | --- | --- |")
+        for cn, _diff, _point, num, slug, class_name in section["items"]:
+            hint = SOLUTION_HINTS.get(class_name, "—")
+            lc = f"{BASE_URL}/{slug}/"
+            code = f"{GITHUB_CN}/{class_name}.java"
+            title_cell = f"[{cn}]({lc}) · LC #{num}"
+            code_cell = f"[`{class_name}.java`]({code})"
+            lines.append(f"| {title_cell} | {hint} | {code_cell} |")
+        lines.extend(["", "</div>", ""])
+    lines.extend(["---", ""])
+    return lines
+
+
 def build_interview_hub(
     issues_by_num: dict[int, dict],
     notes_index: dict[str, list[dict]],
@@ -293,19 +325,22 @@ def build_interview_hub(
     hub_anchor = "interview-outline-2026-09"
     cores_anchor = "interview-topic-cores"
     review_anchor = "interview-topic-review"
+    solutions_anchor = "interview-topic-solutions"
     lines = [
         f"## {ISSUE_PREFIX} 面试刷题提纲速查",
         "",
         f'<a id="{hub_anchor}"></a>',
         "",
-        "复习入口：**[闭卷复习卡](#" + review_anchor + ")**（代表题 / 坑 / 验收）→ "
-        "**[Topic 核心要点](#" + cores_anchor + ")** → 题目速查表 → Issue 详笔记。",
+        "复习入口：**[闭卷复习卡](#" + review_anchor + ")** → "
+        "**[题解速览](#" + solutions_anchor + ")** → "
+        "**[核心要点](#" + cores_anchor + ")** → 题目速查表 → Issue 详笔记。",
         "",
         f"总目录 Issue：[#{INDEX_ISSUE_NUM}]({BASE}/issues/{INDEX_ISSUE_NUM}) · "
         f"[本页归档](#{anchor_id(INDEX_ISSUE_NUM, 'overview')})",
         "",
     ]
     lines.extend(build_topic_review_block())
+    lines.extend(build_topic_solution_overview())
     lines.extend(build_topic_cores_block())
     lines.extend(
         [
@@ -323,6 +358,7 @@ def build_interview_hub(
     topic_toc = [
         f"- [{ISSUE_PREFIX} 面试刷题提纲速查](#{hub_anchor})",
         f"  - [闭卷复习卡](#{review_anchor})",
+        f"  - [题解速览](#{solutions_anchor})",
         f"  - [Topic 核心要点](#{cores_anchor})",
         f"  - [题目速查表](#{hub_anchor})",
     ]
@@ -522,6 +558,7 @@ def write_interview_sidebar(issues: list[dict]) -> None:
         '    <ul class="sidebar-list">',
         '      <li><a href="#interview-outline-2026-09">提纲速查</a></li>',
         '      <li><a href="#interview-topic-review">闭卷复习卡</a></li>',
+        '      <li><a href="#interview-topic-solutions">题解速览</a></li>',
         '      <li><a href="#interview-topic-cores">Topic 核心要点</a></li>',
         "    </ul>",
         "",
