@@ -230,10 +230,11 @@ SECTIONS: list[dict] = [
         ],
     },
     {
-        "title": "5. 二分查找（2）",
+        "title": "5. 二分查找（3）",
         "topic": "二分查找",
         "items": [
             ("搜索插入位置", "简单", "基础二分", 35, "search-insert-position", "SearchInsertPosition"),
+            ("在排序数组中查找元素的第一个和最后一个位置", "中等", "两次二分找左右边界", 34, "find-first-and-last-position-of-element-in-sorted-array", "FindFirstAndLastPositionOfElementInSortedArray"),
             ("搜索旋转排序数组", "中等", "高频，二分变形", 33, "search-in-rotated-sorted-array", "SearchInRotatedSortedArray"),
         ],
     },
@@ -294,6 +295,7 @@ SOLUTION_HINTS: dict[str, str] = {
     "MinStack": "数据栈与 min 栈同步 push/pop；min 栈 push min(x, 栈顶)",
     "DailyTemperatures": "单调栈存下标；当前更高时弹栈算 i − 下标",
     "SearchInsertPosition": "标准二分 while(l≤r)；结束 return left",
+    "FindFirstAndLastPositionOfElementInSortedArray": "两次二分 while(l≤r)：命中后分别收右界找首位置、收左界找末位置",
     "SearchInRotatedSortedArray": "二分；先判左半或右半有序，再看 target 在哪半",
     "LongestSubstringWithoutRepeatingCharacters": "滑动窗口；Map 记字符最后下标；重复且 ≥left 则收 left",
     "MinimumSizeSubarraySum": "正整数数组；扩右累加；sum≥target 则左缩取最短",
