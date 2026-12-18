@@ -79,14 +79,15 @@ title: discussing-algorithm
 #### 4. 栈/队列
 
 - **代表题（D+1）**：[每日温度](https://leetcode-cn.com/problems/daily-temperatures/) · [题解 `DailyTemperatures`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/DailyTemperatures.java)  
-- **轮转题（D+3）**：[最小栈](https://leetcode-cn.com/problems/min-stack/) · [题解 `MinStack`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MinStack.java)
-- **认型**：下一个更大/更小 → 单调栈存下标；O(1) 最小值 → 同步 min 栈
-- **口诀 / 备案**：最小值 → 同步最小栈；下一个更大 → 单调栈存下标 · _设计题双栈？「下一个更大」→ 单调栈存下标_
+- **轮转题（D+3）**：[有效括号](https://leetcode-cn.com/problems/valid-parentheses/) · [题解 `ValidParentheses`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ValidParentheses.java)
+- **认型**：括号匹配 → 栈；下一个更大/更小 → 单调栈存下标；O(1) 最小值 → 同步 min 栈
+- **口诀 / 备案**：括号匹配 → 栈；最小值 → 同步最小栈；下一个更大 → 单调栈存下标 · _括号？左入右配；设计题双栈？「下一个更大」→ 单调栈存下标_
 - **常见坑（Issue 提炼）**：
+  - 有效括号：右括号时栈空或栈顶不匹配 → false；结束栈必须空
   - 每日温度：栈存下标，当前更高时弹栈算 i−prev
   - 最小栈：push 时 minStack 同步 push min(x, 栈顶)
   - 场景翻译：「等几天更暖」= 下一个更大元素距离
-- **闭卷验收**：15 分钟闭卷写出单调栈版每日温度 + 最小栈 push/pop 同步
+- **闭卷验收**：15 分钟闭卷写出有效括号 + 单调栈每日温度；口述最小栈同步
 - **Issue 详笔记**：[Issue #9 · 2026.09.28](#issue-9-comment-1-2026-09-28) · [Topic 归档](#issue-9-overview)
 
 <a id="interview-review-topic-5"></a>
@@ -214,6 +215,7 @@ title: discussing-algorithm
 
 | 题 | 解法要点 | 题解 |
 | --- | --- | --- |
+| [有效括号](https://leetcode-cn.com/problems/valid-parentheses/) · LC #20 | 栈：左括号入栈；右括号与栈顶配对弹出；结束栈空才合法 | [`ValidParentheses.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ValidParentheses.java) |
 | [最小栈](https://leetcode-cn.com/problems/min-stack/) · LC #155 | 数据栈与 min 栈同步 push/pop；min 栈 push min(x, 栈顶) | [`MinStack.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MinStack.java) |
 | [每日温度](https://leetcode-cn.com/problems/daily-temperatures/) · LC #739 | 单调栈存下标；当前更高时弹栈算 i − 下标 | [`DailyTemperatures.java`](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/DailyTemperatures.java) |
 
@@ -293,7 +295,7 @@ title: discussing-algorithm
 | 1. [哈希/数组](#issue-6-overview) | 别暴力扫；连续 / 区间 → Set 或排序 | 能 O(1) 查吗？区间要先排序吗？ | 扫一遍 O(n) |
 | 2. [链表](#issue-7-overview) | 指针游戏；倒数 / 环 → 快慢针；random → HashMap 两遍 | dummy？快慢针？改 next 前存 successor？ | 一般 O(n) |
 | 3. [二叉树](#issue-8-overview) | 深度/验证 → 递归+边界；层序 → BFS；LCA → 后序；建树 → 前序根+中序分左右 | 递归返回什么？BFS 用 queue + 每层 size？ | O(n) |
-| 4. [栈/队列](#issue-9-overview) | 最小值 → 同步最小栈；下一个更大 → 单调栈存下标 | 设计题双栈？「下一个更大」→ 单调栈存下标 | 均摊 O(1) / O(n) |
+| 4. [栈/队列](#issue-9-overview) | 括号匹配 → 栈；最小值 → 同步最小栈；下一个更大 → 单调栈存下标 | 括号？左入右配；设计题双栈？「下一个更大」→ 单调栈存下标 | 均摊 O(1) / O(n) |
 | 5. [二分查找](#issue-10-overview) | 有序 → while(l<=r)；旋转 → 至少一半有序，判 target 在哪半 | l<=r，旋转数组哪半边有序？ | O(log n) |
 | 6. [双指针/滑动窗口](#issue-11-overview) | 连续子串/子数组 → 扩右收左；盛水 → 移较短边 | 右扩、不满足则左缩；盛水移短板 | O(n) |
 | 7. [动态规划](#issue-12-overview) | 写清 dp 含义；子数组最大和 → Kadane | dp[i] 一句话含义 + 从 i-1/i-2 转移 | 看维度 |
@@ -324,6 +326,7 @@ title: discussing-algorithm
 | 3<br>二叉树 | [验证二叉搜索树](https://leetcode-cn.com/problems/validate-binary-search-tree/) · LC #98 | 中等 | [ValidateBinarySearchTree.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ValidateBinarySearchTree.java) | [#8](#issue-8-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/8)<br>[正文](#issue-8-intro)<br>[2026.09.27](#issue-8-comment-1-2026-09-27) |
 | 3<br>二叉树 | [最近公共祖先](https://leetcode-cn.com/problems/lowest-common-ancestor-of-a-binary-tree/) · LC #236 | 中等 | [LowestCommonAncestorOfABinaryTree.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/LowestCommonAncestorOfABinaryTree.java) | [#8](#issue-8-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/8)<br>[正文](#issue-8-intro)<br>[2026.09.27](#issue-8-comment-1-2026-09-27) |
 | 3<br>二叉树 | [从前序与中序构造二叉树](https://leetcode-cn.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) · LC #105 | 中等 | [ConstructBinaryTreeFromPreorderAndInorderTraversal.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ConstructBinaryTreeFromPreorderAndInorderTraversal.java) | [#8](#issue-8-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/8)<br>[正文](#issue-8-intro)<br>[2026.09.27](#issue-8-comment-1-2026-09-27) |
+| 4<br>栈/队列 | [有效括号](https://leetcode-cn.com/problems/valid-parentheses/) · LC #20 | 简单 | [ValidParentheses.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/ValidParentheses.java) | [#9](#issue-9-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/9) |
 | 4<br>栈/队列 | [最小栈](https://leetcode-cn.com/problems/min-stack/) · LC #155 | 中等 | [MinStack.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/MinStack.java) | [#9](#issue-9-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/9)<br>[正文](#issue-9-intro)<br>[2026.09.28](#issue-9-comment-1-2026-09-28) |
 | 4<br>栈/队列 | [每日温度](https://leetcode-cn.com/problems/daily-temperatures/) · LC #739 | 中等 | [DailyTemperatures.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/DailyTemperatures.java) | [#9](#issue-9-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/9)<br>[正文](#issue-9-intro)<br>[2026.09.28](#issue-9-comment-1-2026-09-28) |
 | 5<br>二分查找 | [搜索插入位置](https://leetcode-cn.com/problems/search-insert-position/) · LC #35 | 简单 | [SearchInsertPosition.java](https://github.com/ZakAnun/discussing-algorithm/blob/master/app/src/main/java/com/zak/da/template/leetcode/editor/cn/SearchInsertPosition.java) | [#10](#issue-10-overview) · [GitHub](https://github.com/ZakAnun/discussing-algorithm/issues/10)<br>[正文](#issue-10-intro)<br>[2026.09.29](#issue-10-comment-1-2026-09-29) |

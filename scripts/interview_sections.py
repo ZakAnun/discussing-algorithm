@@ -35,8 +35,8 @@ TOPIC_CORES: list[dict[str, str]] = [
     },
     {
         "topic": "栈/队列",
-        "motto": "最小值 → 同步最小栈；下一个更大 → 单调栈存下标",
-        "backup": "设计题双栈？「下一个更大」→ 单调栈存下标",
+        "motto": "括号匹配 → 栈；最小值 → 同步最小栈；下一个更大 → 单调栈存下标",
+        "backup": "括号？左入右配；设计题双栈？「下一个更大」→ 单调栈存下标",
         "complexity": "均摊 O(1) / O(n)",
     },
     {
@@ -115,14 +115,15 @@ TOPIC_REVIEW: list[dict] = [
     },
     {
         "anchor_class": "DailyTemperatures",
-        "relay_class": "MinStack",
-        "triggers": "下一个更大/更小 → 单调栈存下标；O(1) 最小值 → 同步 min 栈",
+        "relay_class": "ValidParentheses",
+        "triggers": "括号匹配 → 栈；下一个更大/更小 → 单调栈存下标；O(1) 最小值 → 同步 min 栈",
         "pitfalls": [
+            "有效括号：右括号时栈空或栈顶不匹配 → false；结束栈必须空",
             "每日温度：栈存下标，当前更高时弹栈算 i−prev",
             "最小栈：push 时 minStack 同步 push min(x, 栈顶)",
             "场景翻译：「等几天更暖」= 下一个更大元素距离",
         ],
-        "acceptance": "15 分钟闭卷写出单调栈版每日温度 + 最小栈 push/pop 同步",
+        "acceptance": "15 分钟闭卷写出有效括号 + 单调栈每日温度；口述最小栈同步",
         "issue_notes": ("#9", "2026.09.28", "issue-9-comment-1-2026-09-28"),
     },
     {
@@ -222,9 +223,10 @@ SECTIONS: list[dict] = [
         ],
     },
     {
-        "title": "4. 栈 / 队列（2）",
+        "title": "4. 栈 / 队列（3）",
         "topic": "栈/队列",
         "items": [
+            ("有效括号", "简单", "栈（括号匹配入门）", 20, "valid-parentheses", "ValidParentheses"),
             ("最小栈", "中等", "辅助栈设计", 155, "min-stack", "MinStack"),
             ("每日温度", "中等", "单调栈（高频模板）", 739, "daily-temperatures", "DailyTemperatures"),
         ],
@@ -276,7 +278,7 @@ SECTIONS: list[dict] = [
 ]
 
 
-# 29 题一句话解法（Pages「题解速览」与复习卡对照）
+# 题解一句话（Pages「题解速览」与复习卡对照）
 SOLUTION_HINTS: dict[str, str] = {
     "TwoSum": "HashMap 一遍扫：查 target − nums[i] 是否已出现",
     "LongestConsecutiveSequence": "元素入 Set；只从没有 x−1 的位置起向后数连续长度",
@@ -292,6 +294,7 @@ SOLUTION_HINTS: dict[str, str] = {
     "ValidateBinarySearchTree": "递归带 (low, high)；val 须在开区间内",
     "LowestCommonAncestorOfABinaryTree": "后序：左右都非空返回当前；否则返回非空子树",
     "ConstructBinaryTreeFromPreorderAndInorderTraversal": "前序[0] 为根；中序找根得 leftSize；递归左右子树",
+    "ValidParentheses": "栈：左括号入栈；右括号与栈顶配对弹出；结束栈空才合法",
     "MinStack": "数据栈与 min 栈同步 push/pop；min 栈 push min(x, 栈顶)",
     "DailyTemperatures": "单调栈存下标；当前更高时弹栈算 i − 下标",
     "SearchInsertPosition": "标准二分 while(l≤r)；结束 return left",

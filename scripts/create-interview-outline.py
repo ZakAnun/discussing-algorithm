@@ -45,9 +45,10 @@ SECTIONS = [
         ],
     },
     {
-        "title": "4. 栈 / 队列（2）",
+        "title": "4. 栈 / 队列（3）",
         "topic": "栈/队列",
         "items": [
+            ("有效括号", "简单", "栈（括号匹配入门）", 20, "valid-parentheses", "ValidParentheses", False),
             ("最小栈", "中等", "辅助栈设计", 155, "min-stack", "MinStack", False),
             ("每日温度", "中等", "单调栈（高频模板）", 739, "daily-temperatures", "DailyTemperatures", False),
         ],
@@ -133,6 +134,7 @@ SIGNATURES = {
     "ValidateBinarySearchTree": ("boolean", "isValidBST", "tree", "new BinaryTreeNode(2, new BinaryTreeNode(1), new BinaryTreeNode(3))", ""),
     "LowestCommonAncestorOfABinaryTree": ("BinaryTreeNode", "lowestCommonAncestor", "tree", "new BinaryTreeNode(3, new BinaryTreeNode(5), new BinaryTreeNode(1))", ", new BinaryTreeNode(5), new BinaryTreeNode(1)"),
     "ConstructBinaryTreeFromPreorderAndInorderTraversal": ("BinaryTreeNode", "buildTree", "array_int", "[3,9,20,15,7]", ", new int[]{9,3,15,20,7}"),
+    "ValidParentheses": ("boolean", "isValid", "string", "()[]{}", ""),
     "MinStack": None,
     "DailyTemperatures": ("int[]", "dailyTemperatures", "array_int", "[73,74,75,71,69,72,76,73]", ""),
     "SearchInsertPosition": ("int", "searchInsert", "array_int", "[1,3,5,6]", ", 5"),
